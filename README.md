@@ -1,5 +1,9 @@
 # Santa 2027 greeting
 
+[![Santa 2027 greeting: click to watch with sound](docs/santa-2027-preview.gif)](https://az9713.github.io/claude-blender-christmas-demo/docs/)
+
+**[Watch the video with sound](https://az9713.github.io/claude-blender-christmas-demo/docs/)** (the preview above is a silent GIF; the page plays the MP4, which is also at [docs/santa-2027-greeting-720p.mp4](docs/santa-2027-greeting-720p.mp4)).
+
 Read the full write-up as a web page: **[how the greeting video was made](https://az9713.github.io/claude-blender-christmas-demo/docs/)** (also in [DEV_JOURNEY.md](DEV_JOURNEY.md)).
 
 A 29-second animated Christmas and New Year greeting, 1920x1080 at 30 fps.
