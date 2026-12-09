@@ -1,13 +1,10 @@
-
-
 # Santa 2027 greeting
 
-
+https://github.com/user-attachments/assets/8bb6d33a-a7a6-494c-9024-a38388716429
 
 [![Santa 2027 greeting: click to watch with sound](docs/santa-2027-preview.gif)](https://az9713.github.io/claude-blender-christmas-demo/docs/)
 
-**[Watch the video with sound](https://az9713.github.io/claude-blender-christmas-demo/docs/)** (the preview above is a silent 
-
+**[Watch the video with sound on the web page](https://az9713.github.io/claude-blender-christmas-demo/docs/)** (the MP4 is also at [docs/santa-2027-greeting-720p.mp4](docs/santa-2027-greeting-720p.mp4)).
 
 Read the full write-up as a web page: **[how the greeting video was made](https://az9713.github.io/claude-blender-christmas-demo/docs/)** (also in [DEV_JOURNEY.md](DEV_JOURNEY.md)).
 
