@@ -1,5 +1,7 @@
 # Santa 2027 greeting
 
+Read the full write-up as a web page: **[how the greeting video was made](https://az9713.github.io/claude-blender-christmas-demo/)** (also in [DEV_JOURNEY.md](DEV_JOURNEY.md)).
+
 A 29-second animated Christmas and New Year greeting, 1920x1080 at 30 fps.
 Santa's sleigh takes off from a lit-up snowy village, climbs past a rising
 moon, traces "2027" across the sky in festive smoke with a firework after each

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Santa 2027: how the greeting video was made</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  :root{--bg:#fbfaf7;--fg:#1d1d1f;--mut:#5c5c66;--acc:#b3261e;--line:#e4e1da;--code:#f2efe8}
+  @media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--mut:#a0a0ab;--acc:#ff7b72;--line:#2c2c33;--code:#1c1c21}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:48px 22px 96px}
+  h1{font-size:2.3em;line-height:1.15;margin:.2em 0 .6em;letter-spacing:-.02em}
+  h2{font-size:1.5em;margin-top:2.2em;padding-top:.6em;border-top:1px solid var(--line)}
+  h3{font-size:1.15em;margin-top:1.6em}
+  a{color:var(--acc)}
+  code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+  pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:.92em;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{color:var(--mut);font-weight:600}
+  blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--acc);color:var(--mut)}
+  nav#TOC{background:var(--code);border-radius:10px;padding:14px 22px;margin:1.5em 0 2em;font-size:.93em}
+  nav#TOC ul{padding-left:1.1em;margin:.2em 0}
+  nav#TOC>ul>li>ul{display:none}
+  .hero video{width:100%;border-radius:12px;background:#000;display:block}
+  .hero p{color:var(--mut);font-size:.9em;margin:.5em 0 0}
+  footer{margin-top:4em;color:var(--mut);font-size:.85em}
+  </style>
+</head>
+<body>
+<h1 id="santa-2027-how-the-greeting-video-was-made">Santa 2027: how the
+greeting video was made</h1>
+<!--HERO-->
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#santa-2027-how-the-greeting-video-was-made"
+id="toc-santa-2027-how-the-greeting-video-was-made">Santa 2027: how the
+greeting video was made</a>
+<ul>
+<li><a href="#1-the-pipeline-at-a-glance"
+id="toc-1-the-pipeline-at-a-glance">1. The pipeline at a glance</a></li>
+<li><a href="#2-stage-1-a-threejs-prototype-for-timing"
+id="toc-2-stage-1-a-threejs-prototype-for-timing">2. Stage 1: a three.js
+prototype for timing</a></li>
+<li><a href="#3-stage-2-exporting-the-motion-out-of-the-browser"
+id="toc-3-stage-2-exporting-the-motion-out-of-the-browser">3. Stage 2:
+exporting the motion out of the browser</a></li>
+<li><a href="#4-stage-3-rebuilding-the-scene-in-blender"
+id="toc-4-stage-3-rebuilding-the-scene-in-blender">4. Stage 3:
+rebuilding the scene in Blender</a></li>
+<li><a href="#5-stage-4-rendering-on-runpod"
+id="toc-5-stage-4-rendering-on-runpod">5. Stage 4: rendering on
+Runpod</a></li>
+<li><a href="#6-stage-5-finishing-text-sound-encodes"
+id="toc-6-stage-5-finishing-text-sound-encodes">6. Stage 5: finishing
+(text, sound, encodes)</a></li>
+<li><a href="#7-what-it-cost" id="toc-7-what-it-cost">7. What it
+cost</a></li>
+<li><a href="#8-every-tool-library-and-dependency"
+id="toc-8-every-tool-library-and-dependency">8. Every tool, library and
+dependency</a></li>
+<li><a href="#9-choices-worth-stealing"
+id="toc-9-choices-worth-stealing">9. Choices worth stealing</a></li>
+<li><a href="#10-re-running-it" id="toc-10-re-running-it">10. Re-running
+it</a></li>
+</ul></li>
+</ul>
+</nav>
+
+<p>A development journey for a 29-second Christmas and New Year
+greeting: Santa's sleigh lifts off a snowy village roof, climbs past a
+rising moon, traces "2027" across the night sky in festive smoke, gets
+comically dizzy, laughs "Ho ho ho!" and flies off as "Merry Christmas
+&amp; Happy New Year !" fades in.</p>
+<p>The goal of this document is to take the magic out of it. Every tool,
+library and service is named, with what it did and why it was
+picked.</p>
+<p><strong>The finished file:</strong> 1920x1080, 30 fps, 871 frames,
+29.03 s, H.264 video with 48 kHz stereo AAC audio, about 24 MB. A
+1280x720 copy (about 8.4 MB) was made for phones.</p>
+<hr />
+<h2 id="1-the-pipeline-at-a-glance">1. The pipeline at a glance</h2>
+<pre><code> idea + beat sheet
+        |
+        v
+ [1] three.js prototype (browser)  -- core.js: every frame = f(time)
+        |   Node scripts dump the scene and 871 frames of motion
+        v
+ [2] export: scene.json + anim.json + data.bin + groups_*.bin  (~20 MB)
+        |
+        v
+ [3] Blender 5.0 via the `bpy` Python module
+        |   santa_bl.py rebuilds the scene, characters.py adds new characters,
+        |   style.py applies the soft animated-film look
+        v
+ [4] Runpod cloud GPU pod (RTX 3090 Ti, Cycles + OptiX)
+        |   871 PNG frames -&gt; ffmpeg -&gt; plain MP4 (no text, no sound)
+        v
+ [5] finishing (CPU only)
+        |   greeting + speech bubble composited per frame (Pillow + numpy)
+        |   soundtrack synthesized (numpy) + text-to-speech &quot;Ho ho ho&quot; (Kokoro)
+        v
+ ffmpeg mux -&gt; final MP4 (1080p) and phone copy (720p)</code></pre>
+<p>The central design decision: <strong>the animation is a pure function
+of time.</strong> <code>core.js</code> takes a time <code>t</code> in
+seconds and puts every object, camera and particle exactly where it
+belongs at that moment, with no hidden state. That is why the same
+motion could be shown live in a browser, exported frame by frame,
+rebuilt in Blender and rendered in a different order on a remote GPU,
+and still match frame for frame.</p>
+<hr />
+<h2 id="2-stage-1-a-threejs-prototype-for-timing">2. Stage 1: a three.js
+prototype for timing</h2>
+<h3 id="why-start-in-the-browser">Why start in the browser</h3>
+<p>Getting the timing right is the hard part of a short animation, and
+the cheapest place to iterate on it is a web page. A three.js scene
+reloads in a second, can be scrubbed with a slider, and needs no render
+farm. Style, models and the final look were deliberately left for
+later.</p>
+<h3 id="what-was-built">What was built</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/core.js</code> (~83 KB)</td>
+<td>The whole world: village, flight path, timeline, characters,
+particles, camera. Exports <code>createWorld(THREE)</code>,
+<code>DURATION</code>, <code>BEATS</code>.</td>
+</tr>
+<tr class="even">
+<td><code>src/page.html</code></td>
+<td>The review page: player, scrub bar, a "beat strip" of the six beats,
+a look menu, free-camera orbit.</td>
+</tr>
+<tr class="odd">
+<td><code>build.mjs</code></td>
+<td>Inlines <code>core.js</code> into the page to make one
+self-contained <code>dist/index.html</code>.</td>
+</tr>
+<tr class="even">
+<td><code>test/check.mjs</code>, <code>test/ui.mjs</code>,
+<code>test/ride.mjs</code></td>
+<td>Node checks: geometry sanity, UI wiring, and ride smoothness
+numbers.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Libraries:</strong> three.js 0.170.0 (MIT), loaded from the
+jsDelivr CDN through an ES-module import map, with its
+<code>OrbitControls</code> and <code>GLTFLoader</code> add-ons. Page
+fonts: Mountains of Christmas and Nunito Sans from Google Fonts.</p>
+<h3 id="how-the-scene-works">How the scene works</h3>
+<ul>
+<li><strong>Timeline.</strong> Six beats over 29 s: Takeoff 0 to 4,
+Climb 4 to 7, Trace "2027" 7 to 18, Dizzy 18 to 23, Ho ho ho 23 to 27,
+Exit 27 to 29. The trace was stretched from 9 s to 11 s late in the
+process. A <code>warp(t)</code> function maps real time onto the
+original 27 s script clock, so stretching one beat shifted everything
+after it without rewriting it.</li>
+<li><strong>Flight path.</strong> The digits 2, 0, 2, 7 are drawn as
+point lists in a unit box with true circular fillets at the corners,
+joined by swoops between digits, then smoothed into a 3D curve. The
+sleigh's speed along it comes from a cubic Hermite timeline that slows
+into tight curves (speed roughly inversely proportional to curvature),
+with acceleration limits and Gaussian smoothing. A small test measured
+the result: peak braking fell from 157 to 22 units/s², sideways pull
+from 400 to 165.</li>
+<li><strong>Smoke numerals.</strong> Each digit is a trail of GPU
+particles (a custom GLSL <code>ShaderMaterial</code> on
+<code>THREE.Points</code>). Particles carry their birth time, velocity,
+size and colour as attributes, so the vertex shader computes their state
+from <code>uTime</code> alone. Each numeral has its own look: candy
+cane, holly wreath with berries, frost with snowflakes, and a garland of
+blinking lights, each ending in a matching firework, with a multicolour
+star finale.</li>
+<li><strong>Village.</strong> Houses, snowmen, pines and a big town
+tree, all procedural, scattered by a seeded random number generator so
+the layout never changes between runs. The string lights are particles
+too, with six animation modes in the shader (twinkle, chase, colour
+roll, breathe, waves up the tree, star pulse).</li>
+<li><strong>Depth and parallax.</strong> A far ridge of pines, a farther
+blue mountain range, six drifting cloud banks and big near snowflakes.
+The camera drifts sideways while it keeps looking at the numerals, so
+the layers slide past each other.</li>
+<li><strong>Moon.</strong> A procedurally painted texture (maria, a
+bright crater, darkened rim). A second render pass draws the team as a
+black silhouette while it crosses the moon during the climb.</li>
+<li><strong>Comic peak.</strong> In the dizzy beat a crash zoom lands on
+Santa's face: star eyes pop out, the head lolls in a figure 8 with the
+tongue out, the eyes cross straight down the lens, then one hard head
+shake and a blink.</li>
+<li><strong>Characters.</strong> Built from simple primitives (spheres,
+cylinders, boxes) with named parts (Head, Hat, ArmR, EyeStarL, LegFL and
+so on), so that better models could later hang on the same motion.</li>
+<li><strong>Greeting text.</strong> Drawn on an HTML canvas at runtime:
+red and green letters with a dark outline and gold rim, snow piled on
+every flat letter top (found by scanning the canvas pixels), a holly
+sprig, twinkles and a soft dark band behind it for contrast. An optional
+third line can hold recipients' names, set from a text box or a
+<code>?to=</code> URL parameter. With no name, it falls back to two
+lines: "Merry Christmas &amp;" and "Happy New Year !".</li>
+</ul>
+<h3 id="how-it-was-checked-without-a-screen">How it was checked without
+a screen</h3>
+<p>The work ran in a cloud container with no display. Three layers of
+checks:</p>
+<ol type="1">
+<li><strong>Node unit checks</strong> load <code>core.js</code> with a
+tiny three.js shim and assert positions, speeds and visibility at chosen
+times.</li>
+<li><strong>jsdom</strong> (a browser DOM emulated in Node) exercises
+the page's UI wiring.</li>
+<li><strong>A real browser engine</strong>: WebKitGTK with Mesa's
+software WebGL2, run under xvfb (a virtual X display) and driven by a
+Python script that screenshots any time <code>t</code>. Frames every 0.5
+s were tiled into contact sheets for review. (A cache-busting
+<code>?v=&lt;timestamp&gt;</code> on the URL turned out to be essential,
+because WebKit kept serving an old build.)</li>
+</ol>
+<hr />
+<h2 id="3-stage-2-exporting-the-motion-out-of-the-browser">3. Stage 2:
+exporting the motion out of the browser</h2>
+<p>Blender cannot run JavaScript, so the motion had to be baked into
+data.</p>
+<ul>
+<li><strong><code>blender/export.mjs</code></strong> (Node) builds the
+world with the real three.js, then walks every mesh, point cloud and
+material. It writes:
+<ul>
+<li><code>scene.json</code>: objects, materials, textures and geometry
+descriptions;</li>
+<li><code>anim.json</code>: per-object and per-material track
+descriptions for every frame at 30 fps (871 frames), plus the camera
+(position, quaternion, field of view);</li>
+<li><code>data.bin</code> (~18 MB): all the raw arrays (vertices,
+particle attributes, per-frame matrices), 4-byte aligned, referenced by
+offset from the JSON.</li>
+</ul></li>
+<li><strong><code>blender/export_groups.mjs</code></strong> writes
+world-matrix and visibility tracks for the character rig groups (sleigh,
+Santa's torso, head, hat, arms; each reindeer's body, head and four
+legs) to <code>groups.json</code>, <code>groups_m.bin</code>,
+<code>groups_v.bin</code>. This is what lets brand-new characters ride
+the exact approved motion.</li>
+</ul>
+<p>three.js is Y-up and Blender is Z-up, so every matrix is converted
+with a fixed axis-swap matrix on the way in.</p>
+<hr />
+<h2 id="4-stage-3-rebuilding-the-scene-in-blender">4. Stage 3:
+rebuilding the scene in Blender</h2>
+<h3 id="blender-as-a-python-library">Blender as a Python library</h3>
+<p>Instead of the Blender app, the render used <strong><code>bpy</code>
+5.0.1</strong>, Blender packaged as a pip-installable Python module.
+Everything is driven by script, with no interface and no
+<code>.blend</code> file to manage. One catch: <code>bpy</code> 5.0.1
+requires <strong>Python 3.11 exactly</strong>, so the pod builds a 3.11
+virtual environment with <strong>uv</strong> (a fast Python package and
+environment manager).</p>
+<h3 id="the-scripts">The scripts</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>santa_bl.py</code></td>
+<td>Rebuilds the prototype from the exported data: meshes, materials,
+point clouds for smoke and lights, the camera, the world.
+<code>apply_frame(f)</code> sets everything to frame
+<code>f</code>.</td>
+</tr>
+<tr class="even">
+<td><code>characters.py</code></td>
+<td>New, properly modelled Santa, sleigh and four reindeer.</td>
+</tr>
+<tr class="odd">
+<td><code>style.py</code></td>
+<td>The soft animated-film look on everything else.</td>
+</tr>
+<tr class="even">
+<td><code>render_test.py</code>, <code>preview.py</code>,
+<code>lookdev.py</code></td>
+<td>Single frames, a low-res whole-film preview, and close-up "lookdev"
+shots of the characters.</td>
+</tr>
+<tr class="odd">
+<td><code>render_hd.py</code></td>
+<td>The full HD GPU render used on the pod.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matching-the-browsers-look">Matching the browser's look</h3>
+<p>Several browser behaviours had to be imitated in Cycles shader
+nodes:</p>
+<ul>
+<li><strong>Fog:</strong> three.js uses exponential-squared fog. A node
+chain reads the camera's view depth, computes
+<code>1 - exp(-(density * depth)^2)</code> and mixes toward the fog
+colour.</li>
+<li><strong>Colour space:</strong> the prototype's custom shaders write
+colours that the browser shows as sRGB values, so they are converted to
+linear on import, and alpha blending is adjusted with tunable gamma
+knobs to emulate the browser's sRGB-space blending (separate knobs for
+clouds, numerals and additive sparkles).</li>
+<li><strong>Particles:</strong> the smoke, lights and snow become
+point-cloud objects whose per-frame state is computed in Python with
+numpy, mirroring the GLSL.</li>
+</ul>
+<h3 id="new-characters-characterspy">New characters
+(<code>characters.py</code>)</h3>
+<p>The prototype's characters were deliberately crude. For each moving
+rig part, an empty object follows the exported matrix track, and new
+geometry is parented to it:</p>
+<ul>
+<li><strong>Metaballs</strong> (blobby implicit surfaces) unioned and
+converted to meshes for organic forms: Santa's body, beard, hair,
+mittens, boots; the reindeer's body and head.</li>
+<li><strong>Swept tubes</strong> along Catmull-Rom curves for limbs, the
+hat, moustache, eyebrows, antlers, sleigh runners and scrollwork.</li>
+<li><strong>Bands</strong> copied from a slice of a body mesh for the
+belt, coat hem, collars and harness, with three gold bells on each
+collar.</li>
+<li><strong>Materials:</strong> velvet for the suit, fur with noise
+displacement and bump, skin with subsurface scattering, metallic gold,
+glossy lacquer for the sleigh, an emissive red nose for the lead
+reindeer.</li>
+</ul>
+<p>Kept from the prototype: googly eyes, star eyes, tongue, the halo of
+dizzy stars and the gift pile.</p>
+<h3 id="soft-look-stylepy">Soft look (<code>style.py</code>)</h3>
+<p>Other meshes are welded, bevelled and subdivided so edges read as
+soft and rounded, shaded smooth, and given cloth-like sheen, with a
+little subsurface on skin and snow. Village houses get a smaller bevel
+to stay crisp. Close-ups get a shallow depth of field focused on Santa's
+head.</p>
+<h3 id="render-settings">Render settings</h3>
+<p>Cycles path tracer, 1920x1080, 32 samples with adaptive sampling
+(threshold 0.03), Intel <strong>Open Image Denoise</strong>, bounces
+capped (4 total, 2 diffuse, 1 glossy), caustics off, "Standard" view
+transform to stay close to the browser's colours. <strong>Persistent
+data</strong> (keep the scene in memory between frames) cut per-frame
+overhead from about 9.4 s to 1.7 s on CPU, with identical output.</p>
+<h3 id="why-a-cloud-gpu">Why a cloud GPU</h3>
+<p>On the 4-core cloud container, one full HD frame took 100 to 300
+seconds on CPU. 871 frames would have taken 40 to 50 hours. A rented GPU
+does it in a few hours for about a dollar.</p>
+<hr />
+<h2 id="5-stage-4-rendering-on-runpod">5. Stage 4: rendering on
+Runpod</h2>
+<p><a href="https://www.runpod.io">Runpod</a> rents GPU machines
+("pods") by the second. The pod was created and controlled through
+Runpod's MCP connector, so an AI assistant could check stock, quote
+prices and read status directly.</p>
+<h3 id="pod-setup">Pod setup</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPU</td>
+<td>NVIDIA RTX 3090 Ti, community cloud, $0.27/h</td>
+</tr>
+<tr class="even">
+<td>Image</td>
+<td><code>runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404</code> (Ubuntu
+24.04, CUDA 12.8)</td>
+</tr>
+<tr class="odd">
+<td>Container disk</td>
+<td>20 GB (wiped whenever the pod stops)</td>
+</tr>
+<tr class="even">
+<td>Volume</td>
+<td>10 GB mounted at <code>/workspace</code> (kept while the pod is
+stopped)</td>
+</tr>
+<tr class="odd">
+<td>Exposed port</td>
+<td>8000/http, for downloading the result</td>
+</tr>
+<tr class="even">
+<td>Start command</td>
+<td><code>cd /workspace &amp;&amp; ( [ -d repo ] || git clone --depth 1 -b santa-2027-render &lt;public repo&gt; repo ) &amp;&amp; bash repo/santa-2027/pod/run.sh; sleep infinity</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first attempt hit sold-out stock for most cards (3090, A4000,
+A40, 4000 Ada), so a queued request was placed; a community RTX 3090 Ti
+came free and was cheaper than the secure-cloud 3090 originally quoted
+($0.50/h).</p>
+<h3 id="getting-code-and-data-onto-the-pod">Getting code and data onto
+the pod</h3>
+<p>The scene scripts and the ~20 MB of exported data were pushed to a
+branch of a public GitHub repository. The pod's start command simply
+<code>git clone</code>s it. A public repo avoided putting any access
+token on the pod. Nothing personal is in that data.</p>
+<h3 id="podrunsh"><code>pod/run.sh</code></h3>
+<ol type="1">
+<li>Starts a background timer that stops the pod after a hard cap (3
+hours) no matter what, using <code>runpodctl stop pod</code>.</li>
+<li>Installs ffmpeg and the X/GL runtime libraries that <code>bpy</code>
+needs, with <code>apt-get</code>.</li>
+<li>Installs uv, creates a Python 3.11 venv and installs
+<code>bpy==5.0.1</code>.</li>
+<li>Runs <code>render_hd.py</code>, which switches Cycles to the GPU
+(OptiX first, CUDA as fallback) and <strong>refuses to render on the
+CPU</strong>: it exits if no GPU is found or if the first frames take
+over 25 s each. Every failure path stops the pod, so a broken run cannot
+quietly burn credit.</li>
+<li>Skips frames that already exist, so a restart resumes instead of
+starting over.</li>
+<li>Encodes the frames with ffmpeg:
+<code>ffmpeg -framerate 30 -i f_%04d.png -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart santa-2027.mp4</code>
+(<code>crf 18</code> is near visually lossless, <code>yuv420p</code>
+plays everywhere, <code>faststart</code> lets it start playing before it
+fully downloads).</li>
+<li>Serves the output folder with
+<code>python3 -m http.server 8000</code>, reachable at the pod's
+<code>https://&lt;pod-id&gt;-8000.proxy.runpod.net/</code> address.</li>
+</ol>
+<p>In practice the frames were split across <strong>four parallel
+Blender processes</strong>, so the GPU stayed busy while each process
+did its per-frame CPU work (scene update, particle maths, writing PNGs).
+All 871 frames finished about four hours after the pod started,
+including setup.</p>
+<h3 id="quality-checks">Quality checks</h3>
+<p>Every 15th frame was checked for blank or broken images (0 bad of
+59), frame counts and durations were confirmed with
+<code>ffprobe</code>, and audio levels were measured around the voice
+(no clipping).</p>
+<hr />
+<h2 id="6-stage-5-finishing-text-sound-encodes">6. Stage 5: finishing
+(text, sound, encodes)</h2>
+<p>All finishing ran on the CPU. The plain render has no text and no
+sound, which keeps every later change cheap: new wording, a new font or
+new names cost about a minute, not a re-render.</p>
+<h3 id="greeting-and-speech-bubble">Greeting and speech bubble</h3>
+<ul>
+<li><strong>Drawing the text:</strong> a small Node script runs the
+page's own <code>makeTitle</code> function against
+<strong>node-canvas</strong> (a Cairo-backed canvas for Node) and writes
+<code>title.png</code> (2048x768) and <code>bubble.png</code> (the "Ho
+ho ho!" speech bubble). The first version used the Mountains of
+Christmas font; the final uses the <strong>Great Vibes</strong>
+calligraphic script, downloaded from Google Fonts.</li>
+<li><strong>Placing it in 3D:</strong> <code>overlay.py</code> (Python,
+<strong>numpy</strong> and <strong>Pillow</strong>) reads the same
+exported data. For each frame it takes the Title plane's 3D corners,
+transforms them with that frame's object matrix and camera pose,
+projects them to pixel coordinates with a pinhole model, solves the
+8-parameter perspective transform, and warps the PNG onto the frame with
+the frame's fade-in opacity. The text therefore moves with the camera
+exactly as it did in the browser. Only frames 701 to 870 (23.4 s to the
+end) are touched.</li>
+<li>The edited frames are re-encoded with the same ffmpeg settings.</li>
+</ul>
+<h3 id="soundtrack-musicpy">Soundtrack (<code>music.py</code>)</h3>
+<p>No samples or stock music. The whole score is synthesized with
+<strong>numpy</strong>:</p>
+<ul>
+<li><strong>"Jingle Bells"</strong> (James Lord Pierpont, 1857, public
+domain) arranged for music box: each note is a decaying sine with
+inharmonic partials, plus a sparkly octave, a bass line and soft
+off-beat chord plinks. The tempo is set so 64 beats fill exactly 29
+s.</li>
+<li><strong>Sleigh bells:</strong> filtered noise bursts plus high
+ringing tones on every eighth note.</li>
+<li><strong>Sound effects timed to the beats:</strong> a takeoff whoosh
+and a climb whoosh (noise through a sweeping low-pass filter), magic
+sparkles while 2027 is traced, a slide whistle for the dizzy beat, a
+bell flourish under "Ho ho ho", a chime as the greeting appears.</li>
+<li><strong>Master:</strong> short fade-in, 0.9 s fade-out, soft
+<code>tanh</code> limiting, 48 kHz 16-bit stereo WAV.</li>
+</ul>
+<h3 id="santas-voice">Santa's voice</h3>
+<p>"Ho, ho, ho!" is text-to-speech from <strong>Kokoro</strong>, an open
+82-million-parameter TTS model (Apache-2.0), using its deepest male
+voice (<code>am_onyx</code>). ffmpeg audio filters then lowered the
+pitch a little, added bass and a light echo, and normalised loudness.
+<code>music.py</code> drops the voice in at 23.35 s and ducks the music
+to 45% under it with 0.15 s ramps. (Three jollier laughing takes were
+tried later, built with <code>kokoro-onnx</code>, the ONNX Runtime port;
+the original deep voice won.)</p>
+<h3 id="final-assembly-and-phone-copies">Final assembly and phone
+copies</h3>
+<p>ffmpeg muxes the overlaid video with the mixed audio (AAC, 48 kHz
+stereo). The phone copies are 1280x720,
+<code>libx264 -crf 23 -preset fast</code>, AAC 128 kbps,
+<code>+faststart</code>, about 8.4 MB each, small enough for messaging
+apps.</p>
+<hr />
+<h2 id="7-what-it-cost">7. What it cost</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GPU time (render plus idle until the safety stop)</td>
+<td>$1.43</td>
+</tr>
+<tr class="even">
+<td>Pod disk (container and volume, through Dec 9)</td>
+<td>$0.11</td>
+</tr>
+<tr class="odd">
+<td><strong>Runpod total so far</strong></td>
+<td><strong>about $1.54</strong></td>
+</tr>
+<tr class="even">
+<td>Software, fonts, music, voice</td>
+<td>$0 (all free or open source)</td>
+</tr>
+</tbody>
+</table>
+<p>Later finishing sessions ran the same pod without a GPU, which Runpod
+billed only as disk. A stopped pod keeps its 10 GB volume for roughly $2
+a month.</p>
+<hr />
+<h2 id="8-every-tool-library-and-dependency">8. Every tool, library and
+dependency</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Used for</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>three.js 0.170.0 (+ OrbitControls, GLTFLoader)</td>
+<td>Prototype scene, export</td>
+<td>MIT</td>
+</tr>
+<tr class="even">
+<td>jsDelivr CDN</td>
+<td>Serving three.js to the page</td>
+<td>(service)</td>
+</tr>
+<tr class="odd">
+<td>Node.js</td>
+<td>Build script, tests, data export, title rendering</td>
+<td>MIT</td>
+</tr>
+<tr class="even">
+<td>node-canvas (Cairo)</td>
+<td>Drawing the greeting PNG outside a browser</td>
+<td>MIT</td>
+</tr>
+<tr class="odd">
+<td>jsdom</td>
+<td>Testing the page UI in Node</td>
+<td>MIT</td>
+</tr>
+<tr class="even">
+<td>WebKitGTK + Mesa (software WebGL2) + xvfb</td>
+<td>Real-browser screenshots in a headless container</td>
+<td>LGPL / MIT</td>
+</tr>
+<tr class="odd">
+<td>Blender 5.0.1 as <code>bpy</code></td>
+<td>Scene rebuild, modelling, rendering</td>
+<td>GPL</td>
+</tr>
+<tr class="even">
+<td>Cycles (with OptiX / CUDA)</td>
+<td>Path-traced rendering on the GPU</td>
+<td>Apache-2.0 (Cycles)</td>
+</tr>
+<tr class="odd">
+<td>Intel Open Image Denoise</td>
+<td>Denoising each frame</td>
+<td>Apache-2.0</td>
+</tr>
+<tr class="even">
+<td>Python 3.11 / 3.12</td>
+<td>Blender scripts, overlay, music</td>
+<td>PSF</td>
+</tr>
+<tr class="odd">
+<td>uv</td>
+<td>Python 3.11 venv and <code>bpy</code> install on the pod</td>
+<td>MIT / Apache-2.0</td>
+</tr>
+<tr class="even">
+<td>numpy</td>
+<td>Particle maths, projection, audio synthesis</td>
+<td>BSD-3-Clause</td>
+</tr>
+<tr class="odd">
+<td>Pillow</td>
+<td>Perspective warp and compositing of the text</td>
+<td>MIT-CMU (HPND)</td>
+</tr>
+<tr class="even">
+<td>ffmpeg + libx264 + AAC</td>
+<td>Encoding, muxing, voice filters, phone copies</td>
+<td>LGPL/GPL</td>
+</tr>
+<tr class="odd">
+<td>Kokoro-82M TTS (<code>kokoro</code>, <code>kokoro-onnx</code>)</td>
+<td>Santa's voice</td>
+<td>Apache-2.0 / MIT</td>
+</tr>
+<tr class="even">
+<td>Great Vibes font</td>
+<td>Final greeting lettering</td>
+<td>SIL OFL 1.1</td>
+</tr>
+<tr class="odd">
+<td>Mountains of Christmas font</td>
+<td>First greeting, prototype page</td>
+<td>Apache-2.0</td>
+</tr>
+<tr class="even">
+<td>Nunito Sans font</td>
+<td>Prototype page text</td>
+<td>SIL OFL 1.1</td>
+</tr>
+<tr class="odd">
+<td>"Jingle Bells" (1857)</td>
+<td>Melody</td>
+<td>Public domain</td>
+</tr>
+<tr class="even">
+<td>Runpod (pod, <code>runpodctl</code>, MCP connector)</td>
+<td>Rented GPU, control</td>
+<td>(service)</td>
+</tr>
+<tr class="odd">
+<td>GitHub (public repo)</td>
+<td>Shipping code and data to the pod</td>
+<td>(service)</td>
+</tr>
+<tr class="even">
+<td>Claude (with Claude Code tools)</td>
+<td>Wrote and ran all the code above, from plain-language direction</td>
+<td>(service)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-choices-worth-stealing">9. Choices worth stealing</h2>
+<ul>
+<li><strong>Make every frame a pure function of time.</strong> It makes
+previews, exports, parallel rendering and resuming after a crash all
+trivial.</li>
+<li><strong>Prototype motion in a browser first.</strong> Timing was
+revised a dozen times in minutes per round; none of that touched the
+expensive render.</li>
+<li><strong>Render once, finish many times.</strong> Keep text, names
+and sound out of the 3D render. Changing the font after the render took
+about a minute.</li>
+<li><strong>Give a rented machine a dead man's switch.</strong> A hard
+time cap, a refusal to fall back to CPU and a stop on every error kept
+the bill at a dollar and a half.</li>
+<li><strong>Ship code to the pod with git.</strong> A public repo and a
+one-line start command beat uploading files by hand.</li>
+<li><strong>Check with pictures, not hope.</strong> Contact sheets every
+half second, at every stage, caught a speckled face, a wrapped mountain
+range and a ghost "!" that numbers alone would have missed.</li>
+</ul>
+<hr />
+<h2 id="10-re-running-it">10. Re-running it</h2>
+<p>In this repository you will find <code>blender/</code>,
+<code>pod/</code> and <code>finish/</code> (<code>overlay.py</code>,
+<code>music.py</code>). The prototype source (<code>src/</code>,
+<code>build.mjs</code>, <code>test/</code>) and the greeting-text script
+(<code>gen_script.mjs</code>) are not included, so the first and last
+blocks below show the shape of those steps.</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prototype</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> build.mjs                      <span class="co"># -&gt; dist/index.html</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> test/check.mjs <span class="kw">&amp;&amp;</span> <span class="ex">node</span> test/ui.mjs</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># export for Blender (only if core.js timing changed)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> blender/export.mjs</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> blender/export_groups.mjs</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># quick Blender checks (needs a Python 3.11 venv with bpy==5.0.1)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> blender/render_test.py 8,16,24      <span class="co"># stills at those seconds</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> blender/preview.py                   <span class="co"># low-res whole film</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># full render on a GPU pod: start command clones the repo and runs</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> santa-2027/pod/run.sh</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># finishing</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> gen_script.mjs <span class="st">&quot;&quot;</span> title.png GreatVibes.ttf          <span class="co"># &quot;&quot; = no name line</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> overlay.py blender/data title.png frames frames_txt 701 870 bubble.png</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> frames_txt/<span class="pp">*</span> frames/                                  <span class="co"># text frames replace plain ones</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> music.py soundtrack.wav</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="ex">ffmpeg</span> <span class="at">-framerate</span> 30 <span class="at">-i</span> frames/f_%04d.png <span class="at">-i</span> soundtrack.wav <span class="dt">\</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">-c:v</span> libx264 <span class="at">-preset</span> slow <span class="at">-crf</span> 18 <span class="at">-pix_fmt</span> yuv420p <span class="dt">\</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">-c:a</span> aac <span class="at">-b:a</span> 192k <span class="at">-movflags</span> +faststart <span class="at">-shortest</span> greeting.mp4</span></code></pre></div>
+<footer>Source: <a href="https://github.com/az9713/claude-blender-christmas-demo">github.com/az9713/claude-blender-christmas-demo</a></footer>
+</body>
+</html>
